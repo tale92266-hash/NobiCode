@@ -1,5 +1,9 @@
 # Change Log
 
+## v1.13.17
+
+* feat(ui): Awesome glass upgrade — floating glass header with N brand chip and CODE pill, glass pill tabs that never truncate file names, dark glass sidebar in both modes, Quick Tools glass dock, glass settings/welcome cards with cyan icon chips, glass dialogs/palettes/toasts, wave chrome on pages, and a new navy/cyan NobiCode editor theme as the NobiCode app theme default. No features removed.
+
 ## v1.13.5
 
 * fix(terminal): stop proot "can't sanitize binding" fd warnings by @RohitKushvaha01 in https://github.com/Acode-Foundation/Acode/pull/2878

@@ -33,6 +33,7 @@ import tomorrowNight, { config as tomorrowNightConfig } from "./tomorrowNight";
 import tomorrowNightBright, {
 	config as tomorrowNightBrightConfig,
 } from "./tomorrowNightBright";
+import nobicode, { config as nobicodeConfig } from "./nobicode";
 import vscodeDark, { config as vscodeDarkConfig } from "./vscodeDark";
 
 const oneDarkConfig = {
@@ -296,6 +297,13 @@ addTheme(
 	!!monokaiConfig.dark,
 	() => monokai(),
 	monokaiConfig,
+);
+addTheme(
+	nobicodeConfig.name,
+	"NobiCode",
+	!!nobicodeConfig.dark,
+	() => nobicode(),
+	nobicodeConfig,
 );
 addTheme(
 	vscodeDarkConfig.name,

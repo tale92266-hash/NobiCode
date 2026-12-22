@@ -1,60 +1,479 @@
-/* NobiCode professional polish (2026-10-30 redesign).
-   Only visual polish: rounded cards, clean spacing, muted shadows.
-   All colours come from the active theme's CSS variables, so this
-   adapts to light themes too and changes no feature or behaviour. */
+/* NobiCode Awesome glass upgrade (2026-12-22).
+   One dark-glass family across header, tabs, sidebar, Quick Tools,
+   settings, welcome, dialogs and palettes — matching NobiTerminal.
+   Performance rules: no backdrop-filter blur on large surfaces (WebView
+   lag), glass = translucent colour + 1px border + shadow. Animations
+   only transform/opacity. Layout heights are untouched (header 45px,
+   tab bar 30px, footer rows 40px) so editor sizing never shifts.
+   Text never truncates: header/tab text shrink-fits or grows the tab. */
+
+:root {
+  --nobi-navy: #0b1220;
+  --nobi-navy-2: #101a2e;
+  --nobi-glass: rgba(23, 34, 56, 0.92);
+  --nobi-glass-soft: rgba(255, 255, 255, 0.06);
+  --nobi-glass-border: rgba(103, 232, 249, 0.22);
+  --nobi-cyan: #22d3ee;
+  --nobi-cyan-soft: rgba(34, 211, 238, 0.16);
+  --nobi-text: #e8ecf4;
+  --nobi-text-dim: #9aa4b8;
+  --nobi-wave:
+    radial-gradient(120% 60% at 85% -10%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(100% 50% at -10% 110%, rgba(59, 130, 246, 0.14), transparent 60%);
+}
 
 body[theme-type="dark"] {
   --box-shadow-color: rgba(0, 0, 0, 0.45);
 }
 
-#welcome-tab .welcome-section,
-#welcome-tab .welcome-links {
+/* ---------- Floating glass header card ---------- */
+body wc-page > header.tile,
+body header.tile {
+  width: calc(100% - 16px);
+  margin: 0 8px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, rgba(28, 42, 68, 0.97), var(--nobi-glass));
+  color: var(--nobi-text);
+  border: 1px solid var(--nobi-glass-border);
+  border-top: none;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+body header.tile > .text {
+  flex: 0 1 auto;
+  font-size: clamp(14px, 4.6vw, 19px);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+body header.tile .icon {
+  color: var(--nobi-text);
+  border-radius: 12px;
+}
+
+body header.tile .icon:active {
+  background: var(--nobi-cyan-soft);
+}
+
+.nobicode-brand {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  margin-left: 2px;
+  border-radius: 10px;
+  border: 1px solid var(--nobi-glass-border);
+  background-color: var(--nobi-navy);
+  background-size: 24px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.nobicode-pill {
+  flex: 0 0 auto;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--nobi-glass-border);
+  background: var(--nobi-cyan-soft);
+  color: var(--nobi-cyan);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+}
+
+/* ---------- Glass pill tabs ---------- */
+body .open-file-list {
+  background: linear-gradient(180deg, rgba(16, 26, 46, 0.96), rgba(11, 18, 32, 0.96));
+  color: var(--nobi-text);
+  padding: 0 6px;
+  box-sizing: border-box;
+  gap: 6px;
+  scrollbar-width: none;
+}
+
+body .open-file-list::-webkit-scrollbar {
+  display: none;
+}
+
+body .open-file-list li.tile {
+  align-self: center;
+  height: 24px;
+  min-width: max-content;
+  max-width: none;
+  width: max-content;
+  padding: 0 6px 0 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--nobi-glass-soft);
+  overflow: visible;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+body .open-file-list li.tile .text {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: clamp(10px, 3.2vw, 12px);
+  color: var(--nobi-text-dim);
+}
+
+body .open-file-list li.tile.active {
+  border: 1px solid var(--nobi-cyan);
+  border-top: 1px solid var(--nobi-cyan);
+  background: var(--nobi-cyan-soft);
+  box-shadow: 0 2px 10px rgba(34, 211, 238, 0.25);
+}
+
+body .open-file-list li.tile.active .text {
+  color: var(--nobi-text);
+  font-weight: 600;
+}
+
+body .open-file-list li.tile .icon {
+  height: 20px;
+  width: 20px;
+  flex: 0 0 auto;
+  color: var(--nobi-text-dim);
+}
+
+/* ---------- Sidebar: dark glass, both modes ---------- */
+body #sidebar {
+  background: var(--nobi-wave), linear-gradient(180deg, #101a2e, var(--nobi-navy));
+  color: var(--nobi-text);
+  border-right: 1px solid var(--nobi-glass-border);
+  border-radius: 0 20px 20px 0;
+  box-shadow: 12px 0 32px rgba(0, 0, 0, 0.4);
+}
+
+body #sidebar .apps {
+  background: rgba(0, 0, 0, 0.28);
+  border-right: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body #sidebar .apps .icon {
+  color: var(--nobi-text);
+  border-radius: 12px;
+}
+
+body #sidebar .apps .icon.active {
+  background: var(--nobi-cyan-soft);
+  color: var(--nobi-cyan);
+  box-shadow: inset 0 0 0 1px var(--nobi-glass-border);
+}
+
+body #sidebar .apps .icon.active::after {
+  background-color: var(--nobi-cyan);
+}
+
+body #sidebar .container .list .tile {
+  border-radius: 10px;
+  margin: 1px 6px;
+  color: var(--nobi-text);
+}
+
+body #sidebar .list.collapsible > .tile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+body #sidebar .list.collapsible > .tile > .text {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--nobi-text-dim);
+}
+
+body #sidebar .tile.active,
+body #sidebar .tile[data-active="true"] {
+  background: var(--nobi-cyan-soft);
+  box-shadow: inset 0 0 0 1px var(--nobi-glass-border);
+  color: var(--nobi-text);
+}
+
+body #sidebar .tile:active {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+body #sidebar .container .list.file-list > ul > .tile > :last-child {
+  background-color: transparent;
+}
+
+/* ---------- Quick Tools glass dock ---------- */
+body wc-page footer#quick-tools,
+body footer#quick-tools {
+  background: linear-gradient(180deg, rgba(28, 42, 68, 0.97), var(--nobi-glass));
+  color: var(--nobi-text);
+  border-top: 1px solid var(--nobi-glass-border);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, 0.35);
+  padding: 0 4px;
+}
+
+body footer#quick-tools .button-container {
+  background: transparent;
+  color: var(--nobi-text);
+}
+
+body footer#quick-tools .section > button,
+body footer#quick-tools .button-container > button {
+  margin: 4px 2px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--nobi-glass-soft);
+  color: var(--nobi-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+body footer#quick-tools .section > button:active,
+body footer#quick-tools .button-container > button:active {
+  background: var(--nobi-cyan-soft);
+  transform: scale(0.94);
+}
+
+body footer#quick-tools .icon.letters::before {
+  font-size: clamp(9px, 3vw, 12px);
+  letter-spacing: 0.4px;
+}
+
+body footer#quick-tools input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--nobi-glass-border);
+  border-radius: 12px;
+  color: var(--nobi-text);
+  margin: 4px;
+}
+
+body .floating.icon {
+  background: var(--nobi-glass);
+  color: var(--nobi-cyan);
+  border: 1px solid var(--nobi-glass-border);
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Pages: wave chrome, theme-aware glass cards ---------- */
+body wc-page:not(#root) {
+  background-image: var(--nobi-wave);
+}
+
+body .settings-section-card {
+  width: auto;
+  margin: 0 12px;
+  border-radius: 16px;
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  background: color-mix(in srgb, var(--popup-background-color) 55%, transparent);
+  box-shadow: 0 6px 18px var(--box-shadow-color, rgba(0, 0, 0, 0.25));
+  overflow: hidden;
+}
+
+body .settings-section-label {
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+body wc-page .list-item > .icon:first-child:not(.no-icon) {
+  width: 2.2rem;
+  min-width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 10px;
+  background: var(--nobi-cyan-soft);
+  color: var(--nobi-cyan);
+}
+
+body .list > .list-item {
+  border-radius: 14px;
+}
+
+body wc-page:not(.main-settings-page) .list > .list-item {
+  margin: 6px 12px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--popup-background-color) 45%, transparent);
+}
+
+body wc-page.main-settings-page .list > .list-item,
+body .settings-section-card > .list-item {
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+
+/* ---------- Welcome hero ---------- */
+body #welcome-tab {
+  background-image: var(--nobi-wave);
+  padding-top: 40px;
+}
+
+body #welcome-tab .welcome-header .logo {
+  width: 64px;
+  height: 64px;
+  max-height: 64px;
+  border-radius: 16px;
+  border: 1px solid var(--nobi-glass-border);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+body #welcome-tab .welcome-header-text h1 {
+  font-size: clamp(20px, 6vw, 26px);
+  white-space: nowrap;
+}
+
+body #welcome-tab .welcome-section,
+body #welcome-tab .welcome-links {
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
   padding: 14px 16px;
-  background: var(--secondary-color);
+  background: color-mix(in srgb, var(--popup-background-color) 55%, transparent);
+  box-shadow: 0 6px 18px var(--box-shadow-color, rgba(0, 0, 0, 0.25));
+  box-sizing: border-box;
 }
 
-#welcome-tab .welcome-header .logo {
+body #welcome-tab .action-row,
+body #welcome-tab .link-row {
+  border-radius: 12px;
+  padding: 10px 12px;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+body #welcome-tab .action-row:active,
+body #welcome-tab .link-row:active {
+  background: var(--nobi-cyan-soft);
+  transform: scale(0.99);
+}
+
+body #welcome-tab .action-row .icon,
+body #welcome-tab .link-row .icon {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 10px;
+  background: var(--nobi-cyan-soft);
+  color: var(--nobi-cyan);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body #welcome-tab .section-label {
+  letter-spacing: 1.2px;
+}
+
+/* ---------- Dialogs, menus, palettes, toasts ---------- */
+body .prompt,
+body .context-menu,
+body #palette,
+body #toast,
+body .cursor-menu {
+  background: linear-gradient(180deg, rgba(28, 42, 68, 0.98), rgba(16, 26, 46, 0.98));
+  color: var(--nobi-text);
+  border: 1px solid var(--nobi-glass-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+body .prompt .title {
+  color: var(--nobi-text);
+  letter-spacing: 0.3px;
+}
+
+body .prompt input,
+body .prompt textarea,
+body #palette input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--nobi-glass-border);
+  border-radius: 12px;
+  color: var(--nobi-text);
+}
+
+body .context-menu li {
+  border-radius: 12px;
+  margin: 2px 6px;
+}
+
+body .context-menu li:active,
+body .context-menu li:focus {
+  background: var(--nobi-cyan-soft);
+}
+
+body .context-menu li .text {
+  color: var(--nobi-text);
+}
+
+body #palette {
+  top: 10px;
+  height: 48px;
+  border-radius: 16px;
+  padding: 0 10px;
+  box-sizing: border-box;
+}
+
+body #toast {
+  border-radius: 999px;
+  padding: 0 8px;
+}
+
+body .button-container.primary button,
+body button.primary {
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(103, 232, 249, 0.4);
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35);
+}
+
+body .prompt .button-container button {
+  border-radius: 12px;
+  margin: 6px;
+}
+
+/* ---------- Inputs, toggles, misc chrome ---------- */
+body input,
+body textarea,
+body select {
+  border-radius: 12px;
+  caret-color: var(--nobi-cyan);
+}
+
+body input:focus,
+body textarea:focus {
+  border-bottom-color: var(--nobi-cyan) !important;
+}
+
+body input[type="checkbox"],
+body input[type="radio"] {
+  accent-color: var(--nobi-cyan);
+}
+
+body .section,
+body .button-container {
   border-radius: 12px;
 }
 
-#welcome-tab .action-row,
-#welcome-tab .link-row {
-  border-radius: 10px;
-  padding: 8px 10px;
+body .navigation .nav:last-of-type::after {
+  color: var(--nobi-cyan);
 }
 
-#welcome-tab .action-row:active,
-#welcome-tab .link-row:active {
-  background: var(--popup-background-color);
+body .lsp-status-bar,
+body [class*="status-bar"] {
+  background: var(--nobi-glass);
+  color: var(--nobi-text-dim);
+  border-top: 1px solid var(--nobi-glass-border);
 }
 
-#welcome-tab .section-label {
-  letter-spacing: 0.08em;
-  opacity: 0.85;
+body .list::-webkit-scrollbar-thumb,
+body .prompt::-webkit-scrollbar-thumb,
+body .scroll::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.35);
 }
 
-.open-file-list,
-.list,
-.section {
-  border-radius: 10px;
-}
-
-.notification-item-container,
-.prompt,
-.mask .prompt {
-  border-radius: 12px;
-  box-shadow: 0 8px 24px var(--box-shadow-color);
-}
-
-button,
-.button-container button {
-  border-radius: 10px;
-}
-
-input,
-textarea,
-select {
-  border-radius: 10px;
+body[theme-type="dark"] .editor-container {
+  background: var(--nobi-navy);
 }

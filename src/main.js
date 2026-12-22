@@ -625,6 +625,11 @@ async function loadApp() {
 		lead: $navToggler,
 		tail: $menuToggler,
 	});
+	// Glass header identity: N brand chip + CODE pill (labels, not buttons).
+	const $brandChip = <span className="icon nobicode nobicode-brand" />;
+	const $brandPill = <span className="nobicode-pill">CODE</span>;
+	$header.insertBefore($brandChip, $header.querySelector(".text"));
+	$header.querySelector(".text").after($brandPill);
 	const $main = <main />;
 	const $sidebar = <Sidebar container={$main} toggler={$navToggler} />;
 	const $runBtn = (
