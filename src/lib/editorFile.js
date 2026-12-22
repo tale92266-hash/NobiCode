@@ -2113,7 +2113,17 @@ export default class EditorFile {
 
 		if (text && !this.readOnly) {
 			text = helpers.getVirtualPath(text);
-			if (text.length > 30) text = "..." + text.slice(text.length - 27);
+			if (text.length > 30) {
+				// Shorten at a folder boundary, never mid-word: keep the
+				// last folders ("\u2026/APK Save/Token/") instead of a
+				// clipped "...rnalStorage/APK Save/Token/".
+				const parts = text.split("/").filter(Boolean);
+				let tail = parts.slice(-2).join("/");
+				if (parts.length > 2 && tail.length <= 22) {
+					tail = parts.slice(-3).join("/");
+				}
+				text = "\u2026/" + tail + (text.endsWith("/") ? "/" : "");
+			}
 		} else if (this.readOnly) {
 			text = strings["read only"];
 		} else if (this.deletedFile) {

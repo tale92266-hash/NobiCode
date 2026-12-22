@@ -133,6 +133,7 @@ class Settings {
 			fontSize: "12px",
 			cursorWidth: 2,
 			editorTheme: "one_dark",
+			nobicodeEditorThemeApplied: false,
 			editorRenderer: "dom",
 			canvasBackend: "auto",
 			canvasGutterMarkers: "shared",
@@ -235,9 +236,9 @@ class Settings {
 		this.settingsFile = Url.join(DATA_STORAGE, "settings.json");
 
 		this.#defaultSettings.appTheme = "nobicode";
-		this.#defaultSettings.editorTheme = getSystemEditorTheme(
-			isDeviceDarkTheme(),
-		);
+		// NobiCode app theme's preferred editor theme, so a fresh
+		// install opens with the navy multi-colour editor, not one_dark.
+		this.#defaultSettings.editorTheme = "nobicode";
 
 		this.#initialized = true;
 
@@ -261,6 +262,16 @@ class Settings {
 				settings.lineHeight === 2
 			)
 				settings.lineHeight = 1.4;
+
+			// One-time (1.13.18): the Awesome glass upgrade shipped a new
+			// NobiCode editor theme, but a saved editorTheme from before
+			// kept the old grey/all-teal look on the editor screen. Apply
+			// the NobiCode editor theme once; after that the user's own
+			// theme choice is never overridden again.
+			if (!settings.nobicodeEditorThemeApplied) {
+				settings.editorTheme = "nobicode";
+				settings.nobicodeEditorThemeApplied = true;
+			}
 
 			// make sure that all the settings are present
 			Object.keys(this.#defaultSettings).forEach((setting) => {

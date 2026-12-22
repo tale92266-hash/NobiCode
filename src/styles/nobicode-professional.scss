@@ -27,11 +27,21 @@ body[theme-type="dark"] {
 }
 
 /* ---------- Floating glass header card ---------- */
+/* Alignment fix (2026-12-22, Sam screenshot): .tile .icon (45x45) was
+   beating .nobicode-brand on specificity, so the chip overflowed the
+   45px header; header text had overflow:visible + margin:auto, so the
+   long path clipped on the left under the chip; tabs grew to
+   max-content, so a long tab pushed the row and clipped at the edge.
+   Every header element now sits on one centred line, text ellipsises
+   inside its own box, and tabs cap their width with centred text. */
 body wc-page > header.tile,
 body header.tile {
   width: calc(100% - 16px);
   margin: 0 8px;
   box-sizing: border-box;
+  align-items: center;
+  padding: 0 2px;
+  overflow: hidden;
   background: linear-gradient(180deg, rgba(28, 42, 68, 0.97), var(--nobi-glass));
   color: var(--nobi-text);
   border: 1px solid var(--nobi-glass-border);
@@ -40,16 +50,14 @@ body header.tile {
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-body header.tile > .text {
-  flex: 0 1 auto;
-  font-size: clamp(14px, 4.6vw, 19px);
-  letter-spacing: 0.2px;
-  white-space: nowrap;
-  overflow: visible;
-  text-overflow: clip;
-}
-
-body header.tile .icon {
+body header.tile > .icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--nobi-text);
   border-radius: 12px;
 }
@@ -58,22 +66,43 @@ body header.tile .icon:active {
   background: var(--nobi-cyan-soft);
 }
 
-.nobicode-brand {
-  flex: 0 0 auto;
-  width: 32px;
-  height: 32px;
-  margin-left: 2px;
-  border-radius: 10px;
+body header.tile > .nobicode-brand {
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  align-self: center;
+  margin: 0 2px;
+  font-size: 20px;
+  border-radius: 9px;
   border: 1px solid var(--nobi-glass-border);
   background-color: var(--nobi-navy);
-  background-size: 24px;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
-.nobicode-pill {
+body header.tile > .text {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0 4px;
+  align-self: center;
+  font-size: clamp(14px, 4.6vw, 19px);
+  line-height: 1.15;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body header.tile > .text.sub-text::after {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+body header.tile > .nobicode-pill {
   flex: 0 0 auto;
-  margin-left: 8px;
+  align-self: center;
+  margin: 0 2px;
   padding: 2px 8px;
   border-radius: 999px;
   border: 1px solid var(--nobi-glass-border);
@@ -82,6 +111,7 @@ body header.tile .icon:active {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.2px;
+  line-height: 1.4;
   white-space: nowrap;
 }
 
@@ -92,6 +122,8 @@ body .open-file-list {
   padding: 0 6px;
   box-sizing: border-box;
   gap: 6px;
+  align-items: center;
+  scroll-padding-inline: 6px;
   scrollbar-width: none;
 }
 
@@ -101,42 +133,57 @@ body .open-file-list::-webkit-scrollbar {
 
 body .open-file-list li.tile {
   align-self: center;
+  align-items: center;
   height: 24px;
-  min-width: max-content;
-  max-width: none;
-  width: max-content;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 46vw;
+  width: auto;
   padding: 0 6px 0 4px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: var(--nobi-glass-soft);
-  overflow: visible;
+  overflow: hidden;
+  scroll-margin-inline: 6px;
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-body .open-file-list li.tile .text {
-  max-width: none;
-  overflow: visible;
-  text-overflow: clip;
-  font-size: clamp(10px, 3.2vw, 12px);
-  color: var(--nobi-text-dim);
-}
-
 body .open-file-list li.tile.active {
+  flex: 0 0 auto;
+  max-width: 62vw;
   border: 1px solid var(--nobi-cyan);
   border-top: 1px solid var(--nobi-cyan);
   background: var(--nobi-cyan-soft);
   box-shadow: 0 2px 10px rgba(34, 211, 238, 0.25);
 }
 
+body .open-file-list li.tile .text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 34vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 24px;
+  font-size: clamp(10px, 3.2vw, 12px);
+  color: var(--nobi-text-dim);
+}
+
 body .open-file-list li.tile.active .text {
+  max-width: 48vw;
   color: var(--nobi-text);
   font-weight: 600;
 }
 
+body .open-file-list li.tile .file,
 body .open-file-list li.tile .icon {
   height: 20px;
   width: 20px;
-  flex: 0 0 auto;
+  flex: 0 0 20px;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: var(--nobi-text-dim);
 }
 
